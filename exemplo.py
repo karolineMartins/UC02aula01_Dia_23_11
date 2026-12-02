@@ -59,4 +59,3 @@ max_compra_preco = df_compra['preco'].max()
 min_compra_preco = df_compra['preco'].min()
 max_venda_preco = df_compra['preco'].max()
 min_venda_preco = df_compra['preco'].min()
-
