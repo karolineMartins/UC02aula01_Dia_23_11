@@ -20,10 +20,9 @@ CREATE TABLE IF NOT EXISTS produtos (
 )
 """)
 
-# ==============================================================================
 # PASSO 3: Importar os 200 produtos do arquivo 'vendas_produtos.csv'
 # (Usa INSERT OR REPLACE para poder rodar o script várias vezes sem erro!)
-# ==============================================================================
+
 with open("vendas_produtos.csv", "r", encoding="utf-8-sig") as arquivo:
     leitor = csv.DictReader(arquivo)
     for linha in leitor:
@@ -41,9 +40,9 @@ with open("vendas_produtos.csv", "r", encoding="utf-8-sig") as arquivo:
 conexao.commit()
 print("Banco 'vendas_online.db' criado e 200 produtos importados com sucesso!\n")
 
-# ==============================================================================
+
 # PASSO 4: Função reutilizável para consultar o banco (com try...except...finally)
-# ==============================================================================
+
 def obter_dados_do_banco(query):
     try:
         conn = sqlite3.connect("vendas_online.db")
