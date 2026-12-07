@@ -32,3 +32,17 @@ df_pedidos = pd.read_csv('vendas_pedidos.csv')
 df_unido = pd.merge(df_clientes, df_pedidos, on='id_cliente', how='inner')
 print("\nRelatorio co Merge:")
 print(df_unido[['nome', 'data_pedido', 'valor_total']].head())
+
+
+#jeito mais facil 
+query_3_tabelas = '''
+    SELECT c.nome AS cliente, pr.nome AS produto, p.valor_total
+    FROM pedidos p
+    JOIN clientes c  ON p.id_cliente = c.id_cliente
+    JOIN produtos pr ON p.id_produto = pr.id_produto
+    LIMIT 5;
+'''
+
+df_3_tabelas = pd.read_sql_query(query_3_tabelas, conexao)
+print("\nRelatorio 3 tabelas (SQLite):")
+print(df_3_tabelas)
