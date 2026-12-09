@@ -44,7 +44,7 @@ q3 = '''
     FROM pedidos p
     JOIN produtos pr ON p.id_produto = pr.id_produto
     GROUP BY pr.categoria
-    ORDER BY total DESC LIMIT 5
+    ORDER BY total DESC
 '''
 
 df_d3 = pd.read_sql_query(q3, conexao)
